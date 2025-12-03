@@ -1,0 +1,97 @@
+/* ------------------------------------------------------ */
+/* NAVBAR — ESTILO AJUSTADO PARA O PROJETO DE JUROS      */
+/* ------------------------------------------------------ */
+
+.nav {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #f1f1f1;
+}
+
+/* Botão hamburguer */
+.btn-menu {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  display: none;
+}
+
+/* Menu desktop */
+.menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.menu li {
+  cursor: pointer;
+  transition: 0.2s;
+  padding: 5px 0;
+}
+
+.menu li:hover {
+  opacity: 0.7;
+}
+
+/* ----------------- */
+/* MOBILE NAV MENU   */
+/* ----------------- */
+
+@media (max-width: 768px) {
+
+  .btn-menu {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .menu.ativo {
+    display: flex;
+    animation: slideDown 0.25s ease-out;
+  }
+
+  .menu {
+  transition: all 0.3s ease-in-out;
+}
+
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
